@@ -1,1 +1,1 @@
-alter table items add column stock integer not null default 0;
+alter table items add column stock integer not null default 10;
