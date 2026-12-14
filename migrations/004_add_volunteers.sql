@@ -3,3 +3,5 @@ create table volunteers (
     name text not null,
     shift text not null
 );
+
+alter table volunteers add column phone text;
