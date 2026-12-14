@@ -11,7 +11,7 @@ def psql(sql):
     sys.exit(1)
   return out.stdout.strip()
 files = sorted(f for f in os.listdir(folder) if re.match(r"\d{3}_.+\.sql$",f))
-numbers = [int(f[:3] for f in files]
+numbers = [int(f[:3]) for f in files]
 for n in sorted(set(number)):
   if numbers.count(n) > 1:
     print(f"migration number {n:03d} is used twice")
