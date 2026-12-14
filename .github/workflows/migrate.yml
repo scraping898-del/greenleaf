@@ -20,8 +20,8 @@ jobs:
           ---health-retries 10
     env:
       PGHOST: localhost
-      PGUSER: posgres
-      PGPASSWORD: posgres
+      PGUSER: postgres
+      PGPASSWORD: postgres
       PGDATABASE: pantry
     steps:
       - uses: actions/checkout@v7
@@ -35,7 +35,7 @@ jobs:
       - name: Apply this branch
         run: python3 scripts/migrate.py migrations
       - name: Run it again
-        run: Python3 scripts/migrate.py migrations | tee again.txt && grep -q "applied 0" again.txt
+        run: python3 scripts/migrate.py migrations | tee again.txt && grep -q "applied 0" again.txt
       - name: List the tables
         run: psql -c '\dt'
       
