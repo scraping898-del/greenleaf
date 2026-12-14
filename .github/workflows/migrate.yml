@@ -1,0 +1,41 @@
+name: migrate
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pantry
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          ---health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: posgres
+      PGPASSWORD: posgres
+      PGDATABASE: pantry
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Apply what main already has
+        run: |
+          mkdir base
+          git archive origin/main migrations | tar -x -C base
+          python3 scripts/migrate.py base/migrations
+      - name: Apply this branch
+        run: python3 scripts/migrate.py migrations
+      - name: Run it again
+        run: Python3 scripts/migrate.py migrations | tee again.txt && grep -q "applied 0" again.txt
+      - name: List the tables
+        run: psql -c '\dt'
+      
